@@ -25,3 +25,14 @@
 QX → 重寫 → 引用：把原 Max 那條 URL 換成
 `https://raw.githubusercontent.com/r666bc/minis-qx/main/Scripts/QX/BiliBiliAdsLitePlus.conf`
 （原有 Max 條目請設為 enabled=false）
+
+---
+
+## v2 追加（2026-12-28）
+
+`BiliBiliAdsLitePlus2.conf`：hostname 由 10 個縮到 5 個（移除 grpc.biliapi.net 等），並新增 3 條 **jsonjq**（QX 原生，無 JS 引擎）:
+- `app.bilibili.com/x/v2/splash/(brand/list|event/list2)` → 刪 data.account/event_list/preload/show（同 Biliverse 做法）
+- `api.bilibili.com/x/web-interface/wbi/index/top/feed/rcmd?` → .data.item |= map(select(.goto!="ad"))
+- `api.bilibili.com/x/vip/ads/materials?` → .code=-404 / .message="-404" / .ttl=1 / .data=null
+
+共 28 條生效。
